@@ -11,8 +11,8 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["favicon.svg"],
       manifest: {
-        name: "CustomCaht",
-        short_name: "CustomCaht",
+        name: "CustomChat",
+        short_name: "CustomChat",
         description: "Local character chat — you author every line.",
         theme_color: "#f6f1e8",
         background_color: "#f6f1e8",
@@ -25,6 +25,12 @@ export default defineConfig({
             sizes: "any",
             type: "image/svg+xml",
             purpose: "any",
+          },
+          {
+            src: "/favicon.svg",
+            sizes: "any",
+            type: "image/svg+xml",
+            purpose: "maskable",
           },
         ],
       },
