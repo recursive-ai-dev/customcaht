@@ -9,3 +9,7 @@ dist
 venv
 *.gguf
 *.safetensors
+outputs/
+.browser_data/
+.screenshots/
+todo.md

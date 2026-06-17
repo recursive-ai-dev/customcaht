@@ -7,6 +7,7 @@ export interface Character {
   avatarImageId?: string;
   /** Hex like #c45c3e — bubble / card accent */
   accentHex: string;
+  description?: string;
   createdAt: number;
   updatedAt: number;
 }
@@ -17,12 +18,14 @@ export interface ImageRecord {
   mimeType: string;
   characterId?: string;
   caption?: string;
+  tags?: string;
   createdAt: number;
 }
 
 export interface Conversation {
   id: string;
   title: string;
+  characterIds?: string; // comma-separated character IDs for quick filter
   createdAt: number;
   updatedAt: number;
 }
@@ -37,7 +40,7 @@ export interface Message {
   createdAt: number;
 }
 
-class CustomCahtDB extends Dexie {
+class CustomChatDB extends Dexie {
   characters!: EntityTable<Character, "id">;
   images!: EntityTable<ImageRecord, "id">;
   conversations!: EntityTable<Conversation, "id">;
@@ -54,4 +57,4 @@ class CustomCahtDB extends Dexie {
   }
 }
 
-export const db = new CustomCahtDB();
+export const db = new CustomChatDB();
