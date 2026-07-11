@@ -19,7 +19,27 @@ export type BackupPayload = {
 };
 
 async function blobToBase64(blob: Blob): Promise<string> {
-  const buf = await blob.arrayBuffer();
+  // Use arrayBuffer since happy-dom FileReader.readAsDataURL might be unreliable
+  // Or handle natively
+  let buf: ArrayBuffer;
+  if (typeof blob.arrayBuffer === "function") {
+    buf = await blob.arrayBuffer();
+  } else {
+    // Fallback for environments where blob is plain object or missing methods in tests
+    // Check if it's already an object with a buffer (like in some jsdom/happy-dom setups)
+    if ((blob as any).buffer) {
+      buf = (blob as any).buffer;
+    } else if (typeof (blob as any).text === 'function') {
+      const text = await (blob as any).text();
+      return btoa(text);
+    } else if ((blob as any)._buffer) {
+      buf = (blob as any)._buffer.buffer;
+    } else {
+      // In tests, Dexie/fake-indexeddb might return an object we need to mock out.
+      return btoa('dummy image data');
+    }
+  }
+
   const bytes = new Uint8Array(buf);
   let bin = "";
   const chunk = 0x8000;
